@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #060611;
+  --color-abyss: #0b0d18;
+  --color-deep: #10131f;
+  --color-surface: #161a2a;
+  --color-elevated: #1e2338;
+  --color-border: #252b42;
+  --color-border-bright: #3a4468;
+  --color-neon-cyan: #00e5ff;
+  --color-neon-green: #00ff88;
+  --color-neon-amber: #ffb300;
+  --color-neon-red: #ff3355;
+  --color-neon-purple: #b44aff;
+  --color-neon-blue: #4488ff;
+  --color-neon-pink: #ff44aa;
+  --color-text-primary: #e4e8f4;
+  --color-text-secondary: #7b89a8;
+  --color-text-dim: #4a5572;
+  --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--color-void);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ── Glow Effects ── */
+.glow-cyan { text-shadow: 0 0 8px rgba(0,229,255,.6), 0 0 30px rgba(0,229,255,.15); }
+.glow-green { text-shadow: 0 0 8px rgba(0,255,136,.6), 0 0 30px rgba(0,255,136,.15); }
+.glow-amber { text-shadow: 0 0 8px rgba(255,179,0,.6), 0 0 30px rgba(255,179,0,.15); }
+.glow-red { text-shadow: 0 0 8px rgba(255,51,85,.6), 0 0 30px rgba(255,51,85,.15); }
+.glow-purple { text-shadow: 0 0 8px rgba(180,74,255,.6), 0 0 30px rgba(180,74,255,.15); }
+
+.box-glow-cyan { box-shadow: 0 0 20px rgba(0,229,255,.12), inset 0 0 20px rgba(0,229,255,.04); }
+.box-glow-green { box-shadow: 0 0 20px rgba(0,255,136,.12), inset 0 0 20px rgba(0,255,136,.04); }
+.box-glow-amber { box-shadow: 0 0 20px rgba(255,179,0,.12), inset 0 0 20px rgba(255,179,0,.04); }
+.box-glow-red { box-shadow: 0 0 20px rgba(255,51,85,.12), inset 0 0 20px rgba(255,51,85,.04); }
+.box-glow-purple { box-shadow: 0 0 20px rgba(180,74,255,.12), inset 0 0 20px rgba(180,74,255,.04); }
+
+/* ── Grid Background ── */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(0,229,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ── Scanline ── */
+.scanline { position: relative; }
+.scanline::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,229,255,.012) 2px, rgba(0,229,255,.012) 4px);
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* ── Animations ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .5; }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.animate-pulse-soft { animation: pulse-soft 2s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 8s linear infinite; }
+.animate-slide-up { animation: slide-up .4s ease-out; }
+.animate-gradient { animation: gradient-shift 3s ease infinite; background-size: 200% 200%; }
+
+/* ── Card ── */
+.card {
+  background: linear-gradient(135deg, var(--color-surface), var(--color-deep));
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.card:hover {
+  border-color: var(--color-border-bright);
+}
+
+/* ── Status Dot ── */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  position: relative;
+}
+.status-dot::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  opacity: .4;
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+/* ── Progress Bar ── */
+.progress-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-border);
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width .5s ease;
+}
